@@ -1,0 +1,13 @@
+{
+  "_comment_pt": "Cola isso no teu claude_desktop_config.json. Substitui o caminho pelo teu absoluto.",
+  "_comment_paths": "macOS: ~/Library/Application Support/Claude/claude_desktop_config.json | Windows: %APPDATA%\\Claude\\claude_desktop_config.json",
+  "mcpServers": {
+    "mycorrhiza": {
+      "command": "/caminho/absoluto/pro/mycorrhiza-mcp/.venv/bin/python",
+      "args": ["-m", "mycorrhiza.server"],
+      "env": {
+        "MYCORRHIZA_DB": "~/.mycorrhiza/chain.db"
+      }
+    }
+  }
+}
