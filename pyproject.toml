@@ -1,0 +1,38 @@
+[project]
+name = "mycorrhiza-mcp"
+version = "0.1.0"
+description = "Memória persistente em hash chain via Model Context Protocol"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Juan Fausto", email = "sfaustodev@users.noreply.github.com"},
+    {name = "Claude (Anthropic)"},
+]
+keywords = ["mcp", "memory", "llm", "claude", "logos-probabilis", "mycorrhiza"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+]
+
+[project.scripts]
+mycorrhiza-mcp = "mycorrhiza.server:main"
+
+[project.urls]
+Homepage = "https://github.com/sfaustodev/mycorrhiza-mcp"
+Repository = "https://github.com/sfaustodev/mycorrhiza-mcp"
+"Logos Probabilis (book)" = "https://doi.org/10.5281/zenodo.19478167"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mycorrhiza"]
