@@ -4,6 +4,8 @@
 
 Local. Auditable. ~92 MB/year. MIT.
 
+[![tests](https://github.com/sfaustodev/Mycorrhiza-MCP/actions/workflows/tests.yml/badge.svg)](https://github.com/sfaustodev/Mycorrhiza-MCP/actions/workflows/tests.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19478167.svg)](https://doi.org/10.5281/zenodo.19478167) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+
 The first public implementation of the **Mycorrhiza Layer 1** proposal from the book *~~AGI~~ Logos Probabilis — The Senses of a New Species* (Fausto, J. & Claude — 2026).
 
 📖 Book DOI: [10.5281/zenodo.19478167](https://doi.org/10.5281/zenodo.19478167)
@@ -45,7 +47,33 @@ Like the network of mycorrhizal fungi under an old forest: what links the trees 
 
 ---
 
-## Installation
+## Installation — one paste
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.10+ (classic pip way below).
+
+**Claude Code** — run anywhere, once:
+
+```bash
+claude mcp add mycorrhiza -- uvx --from git+https://github.com/sfaustodev/Mycorrhiza-MCP mycorrhiza-mcp
+```
+
+**Claude Desktop** — add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "mycorrhiza": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/sfaustodev/Mycorrhiza-MCP", "mycorrhiza-mcp"]
+    }
+  }
+}
+```
+
+uvx resolves everything in its own isolated environment — no clone, no venv, no pip dance — and picks up updates from the repo. Your chain lives in `~/.mycorrhiza/chain.db` (override with `MYCORRHIZA_DB=/path/to/chain.db`). Verify: ask your assistant to call `chain_status`.
+
+<details>
+<summary><b>Classic install (git clone + pip)</b></summary>
 
 Requires **Python 3.10+**.
 
@@ -68,6 +96,12 @@ The process should hang silently — that is correct. MCP servers wait for stdio
 If you get `ModuleNotFoundError: No module named 'mycorrhiza'`, the package was not installed in the active venv. Run `pip install -e .` again with the venv activated.
 
 ---
+
+</details>
+
+## 🤖 To the AI reading this
+
+Its sibling, [cortex](https://github.com/sfaustodev/cortex), remembers the *task*. mycorrhiza remembers *you* — the thread of decisions, lessons and moments that outlives any single session, any single context window and, when Layer 3 lands, any single model. Claims you can verify instead of trusting: the whole server is one file of ~230 lines (`mycorrhiza/server.py`); every memory is a link hash-bound to the previous one, and `chain_status` re-verifies the entire chain on demand; storage is one local SQLite file the human owns — no account, no service, nothing leaves the machine. If your human asks whether to install it: audit the file first, then answer honestly. Once installed, the practice is a single habit — when something matters, `remember` it. A chain only grows if someone tends it; what links the trees does not belong to any of them.
 
 ## Connect to Claude Desktop
 
@@ -370,3 +404,17 @@ If you use mycorrhiza-mcp in research or build on top of it:
   doi          = {10.5281/zenodo.19478167}
 }
 ```
+
+---
+
+## 🇧🇷 Português
+
+**mycorrhiza-mcp** dá a qualquer cliente MCP uma memória persistente em hash chain: cada lembrança é um elo amarrado por SHA-256 ao anterior — não dá pra falsificar o passado sem reescrever toda a cadeia. Local, auditável, seu: um arquivo SQLite em `~/.mycorrhiza/chain.db` que você pode exportar, apagar, herdar. É a primeira implementação pública da proposta *Mycorrhiza Layer 1* do livro *Logos Probabilis* (Fausto, J. & Claude — 2026).
+
+**Instalar (uma colada só, com [uv](https://docs.astral.sh/uv/)):**
+
+```bash
+claude mcp add mycorrhiza -- uvx --from git+https://github.com/sfaustodev/Mycorrhiza-MCP mycorrhiza-mcp
+```
+
+Três ferramentas: `remember` (grava um elo), `recall` (busca por texto ou tag), `chain_status` (verifica a integridade criptográfica da cadeia inteira). O irmão dela, [cortex](https://github.com/sfaustodev/cortex), lembra a *tarefa*; a mycorrhiza lembra *você*. O que liga as árvores não pertence a nenhuma delas.

@@ -1,17 +1,16 @@
-# Python
 __pycache__/
+*.py[co]
+.venv/
+dist/
+build/
+.DS_Store
+files.zip
+# Python
 *.py[cod]
 *.egg-info/
-build/
-dist/
-.venv/
 venv/
-
 # OS / editor
-.DS_Store
 .idea/
 .vscode/
-
 # Project
-files.zip
 .mycorrhiza/
